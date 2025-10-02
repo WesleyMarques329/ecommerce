@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import "swiper/css";
+@import "swiper/css/navigation";
+@import "swiper/css/pagination";
+
+/* ===================== */
+/* 🎨 Variáveis globais  */
+/* ===================== */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+html, body {
+  height: 100%; /* garante altura cheia para animações */
+}
+
+/* ===================== */
+/* 🧩 Componentes custom */
+/* ===================== */
+@layer components {
+  .btn-primary {
+    @apply bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition;
+  }
+  .btn-secondary {
+    @apply text-gray-700 font-medium hover:text-indigo-600 transition;
+  }
+}
+
+/* ===================== */
+/* 🎬 Animações custom   */
+/* ===================== */
+@layer utilities {
+  @keyframes slide-in-left {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(0); }
+  }
+  @keyframes slide-out-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes fade-out {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left 0.3s ease-out forwards;
+  }
+  .animate-slide-out-left {
+    animation: slide-out-left 0.3s ease-in forwards;
+  }
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out forwards;
+  }
+  .animate-fade-out {
+    animation: fade-out 0.3s ease-in forwards;
+  }
+}
+
+/* ===================== */
+/* 🌊 Efeito underline   */
+/* ===================== */
+.nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -2px;
+  height: 2px; width: 0;
+  background: rgb(37, 99, 235); /* blue-600 */
+  transition: width .2s ease;
+}
+.nav-underline:hover::after {
+  width: 100%;
+}
